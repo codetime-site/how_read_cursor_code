@@ -1,0 +1,22 @@
+{
+  "name": "stylus-architecture",
+  "version": "1.0.0",
+  "description": "A comprehensive CSS architecture using the Stylus preprocessor with a modular file structure",
+  "main": "build.js",
+  "scripts": {
+    "build": "node build.js",
+    "build:css": "stylus src/stylus/main/main.styl -o dist/css/styles.css",
+    "watch": "stylus src/stylus/main/main.styl -o dist/css/styles.css -w"
+  },
+  "keywords": [
+    "stylus",
+    "css",
+    "architecture",
+    "modular"
+  ],
+  "author": "Kilo Code",
+  "license": "MIT",
+  "devDependencies": {
+    "stylus": "^0.54.8"
+  }
+}

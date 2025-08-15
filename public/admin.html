@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="../dist/css/styles.css">
+</head>
+<body>
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-panel-header">
+            <h2 class="admin-panel-title">Style Configuration</h2>
+            <button class="close-admin-panel" id="closeAdminPanel">&times;</button>
+        </div>
+        <div class="admin-panel-content">
+            <!-- Color Settings -->
+            <div class="setting-group">
+                <label class="setting-label">Primary Color</label>
+                <input type="color" class="color-picker setting-control" id="primaryColor" value="#3498db">
+            </div>
+            
+            <div class="setting-group">
+                <label class="setting-label">Secondary Color</label>
+                <input type="color" class="color-picker setting-control" id="secondaryColor" value="#2ecc71">
+            </div>
+            
+            <div class="setting-group">
+                <label class="setting-label">Accent Color</label>
+                <input type="color" class="color-picker setting-control" id="accentColor" value="#e74c3c">
+            </div>
+            
+            <div class="setting-group">
+                <label class="setting-label">Text Color</label>
+                <input type="color" class="color-picker setting-control" id="textColor" value="#333333">
+            </div>
+            
+            <div class="setting-group">
+                <label class="setting-label">Background Color</label>
+                <input type="color" class="color-picker setting-control" id="backgroundColor" value="#f5f5f5">
+            </div>
+            
+            <!-- Gallery Settings -->
+            <div class="setting-group">
+                <label class="setting-label">Thumbnail Size</label>
+                <select class="setting-control" id="thumbnailSize">
+                    <option value="150">Small (150px)</option>
+                    <option value="200">Medium (200px)</option>
+                    <option value="250" selected>Large (250px)</option>
+                    <option value="300">Extra Large (300px)</option>
+                </select>
+            </div>
+            
+            <div class="setting-group">
+                <label class="setting-label">Gallery Spacing</label>
+                <input type="range" class="setting-control" id="gallerySpacing" min="5" max="50" value="20">
+                <span id="spacingValue">20px</span>
+            </div>
+            
+            <!-- Lightbox Settings -->
+            <div class="setting-group">
+                <label class="setting-label">Lightbox Background</label>
+                <input type="color" class="color-picker setting-control" id="lightboxBg" value="#000000">
+            </div>
+            
+            <div class="setting-group">
+                <label class="setting-label">Show Navigation Arrows</label>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="showNavigation" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <!-- Buttons -->
+            <div class="button-group">
+                <button class="save-button" id="saveSettings">Save Settings</button>
+                <button class="reset-button" id="resetSettings">Reset</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toggle Button -->
+    <button class="toggle-admin-panel" id="toggleAdminPanel">⚙️</button>
+    
+    <script src="../dist/js/admin.js"></script>
+</body>
+</html>

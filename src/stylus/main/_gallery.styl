@@ -1,0 +1,31 @@
+// Gallery styles
+.gallery
+  display grid
+  grid-template-columns repeat(auto-fill, minmax(var(--thumbnail-size), 1fr))
+  gap var(--gallery-spacing)
+  padding $spacing-sm
+
+.gallery-item
+  cursor pointer
+  border-radius 8px
+  overflow hidden
+  box-shadow(1)
+  transition(transform, 0.3s, ease)
+
+  &:hover
+    transform translateY(-5px)
+
+.gallery-item img
+  width 100%
+  height calc(var(--thumbnail-size) + 50px)
+  object-fit cover
+  display block
+
+// Responsive adjustments
+@media (max-width $breakpoint-tablet)
+  .gallery
+    grid-template-columns repeat(auto-fill, minmax(150px, 1fr))
+    gap $spacing-sm
+  
+  .gallery-item img
+    height 150px

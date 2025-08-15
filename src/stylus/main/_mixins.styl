@@ -1,0 +1,50 @@
+// Mixins
+flex-center()
+  display flex
+  justify-content center
+  align-items center
+
+grid-layout($columns = auto-fill, $min-width = 250px, $gap = 20px)
+  display grid
+  grid-template-columns repeat($columns, minmax($min-width, 1fr))
+  gap $gap
+
+box-shadow($level = 1)
+  if $level == 1
+    box-shadow $box-shadow
+  else
+    box-shadow $box-shadow-lg
+
+transition($property = all, $duration = 0.3s, $timing = ease)
+  transition $property $duration $timing
+
+button-style($bg-color = $primary-color, $text-color = $white)
+  background-color $bg-color
+  color $text-color
+  border none
+  padding $spacing-sm $spacing-md
+  border-radius 4px
+  cursor pointer
+  transition()
+
+responsive-grid($mobile-columns = 1, $tablet-columns = 2, $desktop-columns = 4)
+  display grid
+  grid-template-columns repeat($mobile-columns, 1fr)
+  gap $spacing-md
+  
+  @media (min-width $breakpoint-tablet)
+    grid-template-columns repeat($tablet-columns, 1fr)
+  
+  @media (min-width $breakpoint-desktop)
+    grid-template-columns repeat($desktop-columns, 1fr)
+
+media-query($breakpoint)
+  if $breakpoint == mobile
+    @media (max-width $breakpoint-mobile)
+      {block}
+  if $breakpoint == tablet
+    @media (min-width $breakpoint-tablet) and (max-width $breakpoint-desktop)
+      {block}
+  if $breakpoint == desktop
+    @media (min-width $breakpoint-desktop)
+      {block}
